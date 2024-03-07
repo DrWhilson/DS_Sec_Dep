@@ -3,7 +3,7 @@ const Discord = require('discord.js');
 const fs = require('node:fs');
 const path = require('node:path');
 const { Client, Collection, Events, GatewayIntentBits } = require('discord.js');
-const { ButtonBuilder, ButtonStyle, SlashCommandBuilder } = require('discord.js');
+const { ButtonBuilder, ButtonStyle, ActionRowBuilder, SlashCommandBuilder } = require('discord.js');
 
 let config = require('./config.json');
 const internal = require('node:stream');
@@ -45,24 +45,43 @@ for (const folder of commandFolders) {
 // Отклик на команды
 client.on(Events.InteractionCreate, async interaction => {
 	console.log(`[INFO] Полученна комманда ${interaction.commandName}`);
-	if (!interaction.isChatInputCommand()) return;
+	if (interaction.isChatInputCommand()) { //Обработка команд чата
+		console.log(`[INFO] Полученная команда - команда чата`);
+		const command = interaction.client.commands.get(interaction.commandName);
 
-	const command = interaction.client.commands.get(interaction.commandName);
-
-	if (!command) {
-		console.error(`[WARN] Не найдена комманда ${interaction.commandName}`);
-		return;
-	}
-
-	try {
-		await command.execute(interaction);
-	} catch (error) {
-		console.error(error);
-		if (interaction.replied || interaction.deferred) {
-			await interaction.followUp({ content: '[WARN] Ошибка при выполнении команды', ephemeral: true });
-		} else {
-			await interaction.reply({ content: '[WARN] Ошибка при выполнении команды', ephemeral: true });
+		if (!command) {
+			console.error(`[WARN] Не найдена комманда ${interaction.commandName}`);
+			return;
 		}
+
+		try {
+			await command.execute(interaction);
+		} catch (error) {
+			console.error(error);
+			if (interaction.replied || interaction.deferred) {
+				await interaction.followUp({ content: '[WARN] Ошибка при выполнении команды', ephemeral: true });
+			} else {
+				await interaction.reply({ content: '[WARN] Ошибка при выполнении команды', ephemeral: true });
+			}
+		}
+	} else if (interaction.isButton) { //Обработка команд кнопок
+		console.log(`[INFO] Полученная команда - нажатие кнопки`);
+
+		let roleId;
+		if (interaction.customId === 'male') {
+			roleId = '977255740358160445';
+		} else if (interaction.customId === 'fmale') {
+			roleId = '977255740358160445';
+		}
+
+		if (roleId) {
+			const role = interaction.member.guild.roles.cache.get(roleId);
+			if (role) {
+				await interaction.member.roles.add(role);
+			}
+		}
+	} else if (interaction.isStringSelectMenu()) { //Обработка команд меню выбора
+		console.log(`[INFO] Полученная команда - выбор select меню`);
 	}
 });
 
@@ -70,9 +89,23 @@ client.on(Events.InteractionCreate, async interaction => {
 client.on(Events.GuildMemberAdd, async member => {
 	console.log(`[INFO] У нас новый Имперец - ${member.user.globalName}!`);
 
+	const row = new ActionRowBuilder()
+		.addComponents(
+			new ButtonBuilder()
+				.setCustomId('male')
+				.setLabel('Милорд')
+				.setStyle(ButtonStyle.Primary),
+			new ButtonBuilder()
+				.setCustomId('fmale')
+				.setLabel('Миледи')
+				.setStyle(ButtonStyle.Primary),
+		);
+
 	await member.guild.systemChannel.send({
-		content: `Приветствуем в Großes Imperium, ${member.user}!\nОзнакомтесь с уставом Империи.`,
+		content: `Приветствуем в Großes Imperium, ${member.user}!\nОзнакомтесь с уставом Империи.\nПожалуйста, выберите как к вам обращаться:`,
+		components: [row]
 	});
+
 	var role = member.guild.roles.cache.find(role => role.name === "Рядовой Империи");
 	await member.roles.add(role);
 	await member.setNickname(`Рядовой ${member.user.globalName}`);
