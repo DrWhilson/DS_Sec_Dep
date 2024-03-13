@@ -1,16 +1,16 @@
 const { SlashCommandBuilder } = require('discord.js');
 const getPremission = require('../../getprem.js');
 
-ComandName = 'complaint'
-OptionOneName = 'username'
+const ComandName = 'complaint'
+const OptionOneName = 'username'
 
 module.exports = {
 	data: new SlashCommandBuilder()
 		.setName(ComandName)
-		.setDescription('File a complaint against a participant')
+		.setDescription('Подать жалобу на пользователя')
 		.addUserOption(Option =>
 			Option.setName(OptionOneName)
-				.setDescription('The user you wish to file a complaint against')
+				.setDescription('Пользователь, на которого подаётся жалоба')
 				.setRequired(true)),
 	async execute(interaction) {
 		// Проверка наличия у пользователя прав на использование команды

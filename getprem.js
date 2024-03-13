@@ -19,6 +19,10 @@ class ImpRole {
 			default: break;
 		}
 	}
+
+	getprority() {
+		return this.priority;
+	}
 }
 
 let RoleList = [];
@@ -54,4 +58,10 @@ function getPremission(member) {
 	return userrole.getprimrssion();
 }
 
+function getPriority(member) {
+	userrole = getUserPrimaryRole(member);
+	return userrole.getPriority();
+}
+
 module.exports = getPremission;
+module.exports = getPriority;
