@@ -31,7 +31,7 @@ module.exports = {
 
 		// Проверка ранга пользователя
 		if (getPriority(interaction.member) <= getPriority(target)) {
-			await interaction.reply({ content: '[WARN] У вас слишком низкая роль', ephemeral: true });
+			await interaction.reply({ content: '[WARN] У вас слишком низкая должность', ephemeral: true });
 			return;
 		}
 
@@ -41,7 +41,7 @@ module.exports = {
 		}
 
 		if (getPriority(interaction.member) < getRolePriority(targetRole)) {
-			await interaction.reply({ content: '[WARN] Вы не можете рекомендовать пользователю эту роль', ephemeral: true });
+			await interaction.reply({ content: '[WARN] Вы не можете рекомендовать пользователю эту должность', ephemeral: true });
 			return;
 		}
 
