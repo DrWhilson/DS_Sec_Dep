@@ -1,5 +1,5 @@
 const { SlashCommandBuilder } = require('discord.js');
-const getPremission = require('../../getprem.js');
+const { getPremission, getPriority } = require('../../getprem.js');
 
 const ComandName = 'complaint'
 const OptionOneName = 'username'
@@ -8,7 +8,7 @@ module.exports = {
 	data: new SlashCommandBuilder()
 		.setName(ComandName)
 		.setDescription('Подать жалобу на пользователя')
-		.addUserOption(Option =>
+		.addMentionableOption(Option =>
 			Option.setName(OptionOneName)
 				.setDescription('Пользователь, на которого подаётся жалоба')
 				.setRequired(true)),
@@ -16,23 +16,19 @@ module.exports = {
 		// Проверка наличия у пользователя прав на использование команды
 		if (!getPremission(interaction.member).includes(ComandName)) {
 			console.log("[WARN] У пользователя недостаточно прав");
-			interaction.reply({ content: '[WARN] У вас недостаточно прав, дял использования этой команды.', ephemeral: true });
+			await interaction.reply({ content: '[WARN] У вас недостаточно прав, для использования этой команды.', ephemeral: true });
 			return;
 		}
 
 		// Проверка аргументов
-		const target = interaction.options.getUser(OptionOneName);
-		if (!target) {
-			interaction.reply({ content: '[WARN] Вы не указали пользователя', ephemeral: true });
-			return;
-		}
+		const target = interaction.options.getMentionable(OptionOneName);
 
 		// Проверка ранга пользователя
-		if (target == interaction.user) {
-			interaction.reply({ content: '[WARN] Зачем же подставлять себя?', ephemeral: true });
+		if (target == interaction.member) {
+			await interaction.reply({ content: '[WARN] Зачем же подставлять себя?', ephemeral: true });
 			return;
 		}
 		// Исполнение команды
-		await interaction.reply(`Пользователь ${interaction.member} подал жалабу за несоблюдение устава Великой Империи ${target}`);
+		await interaction.reply(`Пользователь ${interaction.member} подал жалобу за несоблюдение устава Великой Империи ${target}`);
 	},
 };

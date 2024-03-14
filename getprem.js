@@ -20,7 +20,7 @@ class ImpRole {
 		}
 	}
 
-	getprority() {
+	getpriority() {
 		return this.priority;
 	}
 }
@@ -53,15 +53,22 @@ function getUserPrimaryRole(member) {
 	return PrimaryRole[0];
 }
 
-function getPremission(member) {
-	userrole = getUserPrimaryRole(member);
+function getPremission(user) {
+	userrole = getUserPrimaryRole(user);
 	return userrole.getprimrssion();
 }
 
-function getPriority(member) {
-	userrole = getUserPrimaryRole(member);
-	return userrole.getPriority();
+function getPriority(user) {
+	userrole = getUserPrimaryRole(user);
+	return userrole.getpriority();
 }
 
-module.exports = getPremission;
-module.exports = getPriority;
+function getRolePriority(roleId) {
+	for (let obj1 of RoleList) {
+		if (obj1.roleID == roleId) {
+			return obj1.getpriority();
+		}
+	}
+}
+
+module.exports = { getPremission, getPriority, getRolePriority };
