@@ -1,7 +1,7 @@
 const { SlashCommandBuilder } = require('discord.js');
 const { getPremission, getPriority } = require('../../getprem.js');
 
-const ComandName = 'issthanks';
+const ComandName = 'thankssvb';
 const OptionOneName = 'username';
 const OptionTwoName = 'reason';
 

@@ -14,13 +14,13 @@ class ImpRole {
 			case 5:
 				prem.push("ban");
 				prem.push("unban");
-				prem.push("OBKthanks");
+				prem.push("thanksobk");
 			case 4:
 				prem.push("changename");
 				prem.push("changerole");
 			case 3:
 				prem.push("timeout");
-				prem.push("issthanks")
+				prem.push("thankssvb")
 			case 2:
 				prem.push("warning");
 			case 1:
