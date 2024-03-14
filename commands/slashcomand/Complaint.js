@@ -15,7 +15,6 @@ module.exports = {
 	async execute(interaction) {
 		// Проверка наличия у пользователя прав на использование команды
 		if (!getPremission(interaction.member).includes(ComandName)) {
-			console.log("[WARN] У пользователя недостаточно прав");
 			await interaction.reply({ content: '[WARN] У вас недостаточно прав, для использования этой команды.', ephemeral: true });
 			return;
 		}
