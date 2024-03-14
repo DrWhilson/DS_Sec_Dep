@@ -1,5 +1,5 @@
 const { SlashCommandBuilder } = require('discord.js');
-const { getPremission, getPriority, getRolePriority } = require('../../getprem.js');
+const { getPremission, getPriority, getRolePriority, isRole } = require('../../getprem.js');
 
 const ComandName = 'recommendation';
 const OptionOneName = 'username';
@@ -35,7 +35,12 @@ module.exports = {
 			return;
 		}
 
-		if (getPriority(interaction.member) <= getRolePriority(targetRole)) {
+		if (!isRole(targetRole)) {
+			await interaction.reply({ content: '[WARN] Это не должность', ephemeral: true });
+			return;
+		}
+
+		if (getPriority(interaction.member) < getRolePriority(targetRole)) {
 			await interaction.reply({ content: '[WARN] Вы не можете рекомендовать пользователю эту роль', ephemeral: true });
 			return;
 		}

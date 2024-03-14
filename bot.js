@@ -43,9 +43,9 @@ for (const folder of commandFolders) {
 
 // Отклик на команды
 client.on(Events.InteractionCreate, async interaction => {
-	console.log(`[INFO] Полученна комманда ${interaction.commandName}`);
+	console.log(`[INFO] Полученна комманда [${interaction.commandName}]`);
 	if (interaction.isChatInputCommand()) { //Обработка команд чата
-		console.log(`[INFO] Полученная команда - слэшкоманда`);
+		// console.log(`[INFO] Полученная команда - слэшкоманда`);
 		const command = interaction.client.commands.get(interaction.commandName);
 
 		if (!command) {
@@ -64,7 +64,7 @@ client.on(Events.InteractionCreate, async interaction => {
 			}
 		}
 	} else if (interaction.isButton) { //Обработка команд кнопок
-		console.log(`[INFO] Полученная команда - нажатие кнопки`);
+		// console.log(`[INFO] Полученная команда - нажатие кнопки`);
 
 		let roleId;
 		if (interaction.customId === 'male') {
@@ -80,7 +80,7 @@ client.on(Events.InteractionCreate, async interaction => {
 			}
 		}
 	} else if (interaction.isStringSelectMenu()) { //Обработка команд меню выбора
-		console.log(`[INFO] Полученная команда - выбор select меню`);
+		// console.log(`[INFO] Полученная команда - выбор select меню`);
 	} else {
 		console.log('[WARN] Полученная команда не является типовым взаимодействием');
 	}

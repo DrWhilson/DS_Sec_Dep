@@ -9,15 +9,28 @@ class ImpRole {
 	}
 
 	getprimrssion() {
+		let prem = [];
 		switch (this.priority) {
-			case 0: return ["complaint"];
-			case 1: return ["complaint", "recommendation"];
-			case 2: return ["complaint", "recommendation", "warning"];
-			case 3: return ["complaint", "recommendation", "warning", "timeout"];
-			case 4: return ["complaint", "recommendation", "warning", "timeout", "changename", "changerole"];
-			case 5: return ["complaint", "recommendation", "warning", "timeout", "changename", "changerole", "ban", "unban"];
+			case 5:
+				prem.push("ban");
+				prem.push("unban");
+				prem.push("thanksfromOBK");
+			case 4:
+				prem.push("changename");
+				prem.push("changerole");
+			case 3:
+				prem.push("timeout");
+				prem.push("thanksfromSB")
+			case 2:
+				prem.push("warning");
+			case 1:
+				prem.push("recommendation");
+			case 0:
+				prem.push("complaint");
+				break;
 			default: break;
 		}
+		return prem;
 	}
 
 	getpriority() {
@@ -27,7 +40,7 @@ class ImpRole {
 
 let RoleList = [];
 RoleList.push(new ImpRole("Рядовой", "695300602111983676", 0));
-RoleList.push(new ImpRole("Врач", "877471486607253564", 1));
+RoleList.push(new ImpRole("Врач", "877471486607253564", 0));
 RoleList.push(new ImpRole("Генерал", "690975157103099954", 2));
 RoleList.push(new ImpRole("Капитан", "683658771146604554", 2));
 RoleList.push(new ImpRole("Оффицер", "996799667083952188", 3));
@@ -71,4 +84,13 @@ function getRolePriority(roleId) {
 	}
 }
 
-module.exports = { getPremission, getPriority, getRolePriority };
+function isRole(roleId) {
+	for (let obj1 of RoleList) {
+		if (obj1.roleID == roleId) {
+			return true;
+		}
+	}
+	return false;
+}
+
+module.exports = { getPremission, getPriority, getRolePriority, isRole };
