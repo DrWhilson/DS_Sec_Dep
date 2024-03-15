@@ -40,6 +40,6 @@ module.exports = {
 		// Исполнение команды
 		var thanksrole = interaction.member.guild.roles.cache.find(role => role.name === "Благодарность от СВБ");
 
-		await interaction.reply(`Пользователь ${interaction.member} объявляет ${target} ${thanksrole} за ${reason}.`);
+		await interaction.reply(`Пользователь ${interaction.member} объявляет ${target} ${thanksrole} ${reason}.`);
 	},
 };
