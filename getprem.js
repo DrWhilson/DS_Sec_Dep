@@ -26,7 +26,7 @@ class ImpRole {
 			case 1:
 				prem.push("recommendation");
 			case 0:
-				prem.push("complaint");
+				prem.push("report");
 				break;
 			default: break;
 		}

@@ -28,6 +28,11 @@ module.exports = {
 		reason = interaction.options.getString(OptionTwoName);
 
 		// Проверка ранга пользователя
+		if (target == interaction.member) {
+			await interaction.reply({ content: '[WARN] Это так не работает!', ephemeral: true });
+			return;
+		}
+
 		if (getPriority(interaction.member) < getPriority(target)) {
 			await interaction.reply({ content: '[WARN] У вас слишком низкая роль', ephemeral: true });
 			return;

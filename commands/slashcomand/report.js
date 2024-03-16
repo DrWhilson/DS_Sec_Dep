@@ -1,7 +1,7 @@
 const { SlashCommandBuilder } = require('discord.js');
 const { getPremission, getPriority } = require('../../getprem.js');
 
-const ComandName = 'complaint'
+const ComandName = 'report'
 const OptionOneName = 'username'
 
 module.exports = {
@@ -27,6 +27,7 @@ module.exports = {
 			await interaction.reply({ content: '[WARN] Зачем же подставлять себя?', ephemeral: true });
 			return;
 		}
+
 		// Исполнение команды
 		await interaction.reply(`Пользователь ${interaction.member} подал жалобу за несоблюдение устава Великой Империи ${target}`);
 	},
