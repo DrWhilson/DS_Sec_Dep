@@ -8,7 +8,7 @@ const OptionTwoName = 'userrole';
 module.exports = {
 	data: new SlashCommandBuilder()
 		.setName(ComandName)
-		.setDescription('Рекомендовать пользователя к повышению')
+		.setDescription('Рекомендовать пользователя к должности')
 		.addMentionableOption(Option =>
 			Option.setName(OptionOneName)
 				.setDescription('Пользователь, которому вы хотите выдать рекомендацию')
@@ -46,6 +46,7 @@ module.exports = {
 		}
 
 		// Исполнение команды
-		await interaction.reply(`Пользователь ${interaction.member} рекомендует повысить ${target} до звания ${targetRole}`);
+		await interaction.reply(`Пользователь ${interaction.member} рекомендует назначить ${target} на должность ${targetRole}`);
+
 	},
 };
