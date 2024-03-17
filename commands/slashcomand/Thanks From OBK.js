@@ -29,17 +29,17 @@ module.exports = {
 
 		// Проверка ранга пользователя
 		if (target == interaction.member) {
-			await interaction.reply({ content: '[WARN] Это так не работает!', ephemeral: true });
+			await interaction.reply({ content: '[WARN] Это так не работает!.', ephemeral: true });
 			return;
 		}
 
 		if (getPriority(interaction.member) < getPriority(target)) {
-			await interaction.reply({ content: '[WARN] У вас слишком низкая роль', ephemeral: true });
+			await interaction.reply({ content: '[WARN] У вас слишком низкая роль.', ephemeral: true });
 			return;
 		}
 
 		if (!reason) {
-			reason = "За образцовую службу Великой Империи";
+			reason = "За образцовую службу Великой Империи.";
 		}
 
 		// Исполнение команды

@@ -30,12 +30,12 @@ module.exports = {
 
 		// Проверка ранга пользователя
 		if (getPriority(interaction.member) <= getPriority(target)) {
-			await interaction.reply({ content: '[WARN] У вас слишком низкая роль', ephemeral: true });
+			await interaction.reply({ content: '[WARN] У вас слишком низкая роль.', ephemeral: true });
 			return;
 		}
 
 		// Исполнение команды
 		await target.timeout(time * 1000 * 60);
-		await interaction.reply(`${interaction.member} отправляет ${target} подумать о своём поведении на ${time} минут`);
+		await interaction.reply(`${interaction.member} отправляет ${target} подумать о своём поведении на ${time} минут.`);
 	},
 };

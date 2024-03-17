@@ -31,22 +31,22 @@ module.exports = {
 
 		// Проверка ранга пользователя
 		if (getPriority(interaction.member) <= getPriority(target)) {
-			await interaction.reply({ content: '[WARN] У вас слишком низкая должность', ephemeral: true });
+			await interaction.reply({ content: '[WARN] У вас слишком низкая должность.', ephemeral: true });
 			return;
 		}
 
 		if (!isRole(targetRole)) {
-			await interaction.reply({ content: '[WARN] Это не должность', ephemeral: true });
+			await interaction.reply({ content: '[WARN] Это не должность.', ephemeral: true });
 			return;
 		}
 
 		if (getPriority(interaction.member) < getRolePriority(targetRole)) {
-			await interaction.reply({ content: '[WARN] Вы не можете рекомендовать пользователю эту должность', ephemeral: true });
+			await interaction.reply({ content: '[WARN] Вы не можете рекомендовать пользователю эту должность.', ephemeral: true });
 			return;
 		}
 
 		// Исполнение команды
-		await interaction.reply(`${interaction.member} рекомендует назначить ${target} на должность ${targetRole}`);
+		await interaction.reply(`${interaction.member} рекомендует назначить ${target} на должность ${targetRole}.`);
 
 	},
 };

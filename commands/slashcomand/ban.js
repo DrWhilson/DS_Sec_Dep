@@ -24,12 +24,12 @@ module.exports = {
 
 		// Проверка ранга пользователя
 		if (getPriority(interaction.member) <= getPriority(target)) {
-			await interaction.reply({ content: '[WARN] У вас слишком низкая роль', ephemeral: true });
+			await interaction.reply({ content: '[WARN] У вас слишком низкая роль.', ephemeral: true });
 			return;
 		}
 
 		// Исполнение команды
-		await interaction.reply(`По решению ${interaction.member} пользователь ${target} направлен на принудительные социально-полезные работы`);
+		await interaction.reply(`По решению ${interaction.member} пользователь ${target} направлен на принудительные социально-полезные работы.`);
 		await target.ban();
 	},
 };

@@ -30,12 +30,12 @@ module.exports = {
 
 		// Проверка ранга пользователя
 		if (getPriority(interaction.member) <= getPriority(target)) {
-			await interaction.reply({ content: '[WARN] У вас слишком низкая роль', ephemeral: true });
+			await interaction.reply({ content: '[WARN] У вас слишком низкая роль.', ephemeral: true });
 			return;
 		}
 
 		// Исполнение команды
 		await target.setNickname(newtargetname);
-		await interaction.reply(`${interaction.member} меняет имя пользователю ${target} на ${newtargetname}`);
+		await interaction.reply(`${interaction.member} меняет имя пользователю ${target} на ${newtargetname}.`);
 	},
 };

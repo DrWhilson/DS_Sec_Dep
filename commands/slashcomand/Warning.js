@@ -26,6 +26,6 @@ module.exports = {
 		// Проверка ранга пользователя
 
 		// Исполнение команды
-		await interaction.reply(`${interaction.member} объявляет ${target} ${warnrole} за нарушения устава Великой Империи`);
+		await interaction.reply(`${interaction.member} объявляет ${target} ${warnrole} за нарушения устава Великой Империи.`);
 	},
 };

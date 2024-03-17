@@ -24,11 +24,11 @@ module.exports = {
 
 		// Проверка ранга пользователя
 		if (target == interaction.member) {
-			await interaction.reply({ content: '[WARN] Зачем же подставлять себя?', ephemeral: true });
+			await interaction.reply({ content: '[WARN] Зачем же подставлять себя?.', ephemeral: true });
 			return;
 		}
 
 		// Исполнение команды
-		await interaction.reply(`${interaction.member} подал жалобу за несоблюдение устава Великой Империи ${target}`);
+		await interaction.reply(`${interaction.member} подал жалобу за несоблюдение устава Великой Империи ${target}.`);
 	},
 };
