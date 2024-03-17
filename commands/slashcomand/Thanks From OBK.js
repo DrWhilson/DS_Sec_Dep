@@ -45,6 +45,6 @@ module.exports = {
 		// Исполнение команды
 		var thanksrole = interaction.member.guild.roles.cache.find(role => role.name === "Благодарность от OBK");
 
-		await interaction.reply(`Пользователь ${interaction.member} объявляет ${target} ${thanksrole} ${reason}.`);
+		await interaction.reply(`${interaction.member} объявляет ${target} ${thanksrole} ${reason}.`);
 	},
 };

@@ -64,6 +64,6 @@ module.exports = {
 		await target.roles.add(newrole);
 
 		// Отчёт
-		await interaction.reply(`Пользователь ${interaction.member} назначает ${target} должость ${targetRole}`);
+		await interaction.reply(`${interaction.member} назначает ${target} должость ${targetRole}`);
 	},
 };

@@ -46,7 +46,7 @@ module.exports = {
 		}
 
 		// Исполнение команды
-		await interaction.reply(`Пользователь ${interaction.member} рекомендует назначить ${target} на должность ${targetRole}`);
+		await interaction.reply(`${interaction.member} рекомендует назначить ${target} на должность ${targetRole}`);
 
 	},
 };

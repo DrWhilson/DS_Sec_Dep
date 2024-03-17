@@ -36,6 +36,6 @@ module.exports = {
 
 		// Исполнение команды
 		await target.timeout(time * 1000 * 60);
-		await interaction.reply(`Пользователь ${interaction.member} отправляет ${target} подумать о своём поведении на ${time} минут`);
+		await interaction.reply(`${interaction.member} отправляет ${target} подумать о своём поведении на ${time} минут`);
 	},
 };

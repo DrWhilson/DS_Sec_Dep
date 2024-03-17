@@ -36,6 +36,6 @@ module.exports = {
 
 		// Исполнение команды
 		await target.setNickname(newtargetname);
-		await interaction.reply(`Пользователь ${interaction.member} меняет имя пользователю ${target} на ${newtargetname}`);
+		await interaction.reply(`${interaction.member} меняет имя пользователю ${target} на ${newtargetname}`);
 	},
 };

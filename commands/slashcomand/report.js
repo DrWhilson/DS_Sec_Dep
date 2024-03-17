@@ -29,6 +29,6 @@ module.exports = {
 		}
 
 		// Исполнение команды
-		await interaction.reply(`Пользователь ${interaction.member} подал жалобу за несоблюдение устава Великой Империи ${target}`);
+		await interaction.reply(`${interaction.member} подал жалобу за несоблюдение устава Великой Империи ${target}`);
 	},
 };
