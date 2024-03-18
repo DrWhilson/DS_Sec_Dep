@@ -34,6 +34,11 @@ module.exports = {
 			return;
 		}
 
+		if (target == interaction.member) {
+			await interaction.reply({ content: '[WARN] Это так не работает!.', ephemeral: true });
+			return;
+		}
+
 		// Исполнение команды
 		await target.setNickname(newtargetname);
 		await interaction.reply(`${interaction.member} меняет имя пользователю ${target} на ${newtargetname}.`);

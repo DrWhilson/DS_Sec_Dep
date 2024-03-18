@@ -34,6 +34,11 @@ module.exports = {
 			return;
 		}
 
+		if (target == interaction.member) {
+			await interaction.reply({ content: '[WARN] Это так не работает!.', ephemeral: true });
+			return;
+		}
+
 		// Исполнение команды
 		await target.timeout(time * 1000 * 60);
 		await interaction.reply(`${interaction.member} отправляет ${target} подумать о своём поведении на ${time} минут.`);

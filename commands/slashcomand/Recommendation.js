@@ -45,6 +45,11 @@ module.exports = {
 			return;
 		}
 
+		if (target == interaction.member) {
+			await interaction.reply({ content: '[WARN] Это так не работает!.', ephemeral: true });
+			return;
+		}
+
 		// Исполнение команды
 		await interaction.reply(`${interaction.member} рекомендует назначить ${target} на должность ${targetRole}.`);
 

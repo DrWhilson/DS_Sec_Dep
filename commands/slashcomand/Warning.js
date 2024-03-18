@@ -24,6 +24,10 @@ module.exports = {
 		var warnrole = interaction.member.guild.roles.cache.find(role => role.name === "Предупреждение");
 
 		// Проверка ранга пользователя
+		if (target == interaction.member) {
+			await interaction.reply({ content: '[WARN] Это так не работает!.', ephemeral: true });
+			return;
+		}
 
 		// Исполнение команды
 		await interaction.reply(`${interaction.member} объявляет ${target} ${warnrole} за нарушения устава Великой Империи.`);
