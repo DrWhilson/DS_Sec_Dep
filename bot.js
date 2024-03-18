@@ -24,9 +24,9 @@ client.commands = new Collection();
 // Загрузка файлов команд
 const foldersPath = path.join(__dirname, 'commands');
 const commandFolders = fs.readdirSync(foldersPath);
+console.log(`[INFO] Загрузка файлов комманды`);
 
 for (const folder of commandFolders) {
-	console.log(`[INFO] Загрузка файлов комманды`);
 	const commandsPath = path.join(foldersPath, folder);
 	const commandFiles = fs.readdirSync(commandsPath).filter(file => file.endsWith('.js'));
 	for (const file of commandFiles) {
@@ -45,7 +45,6 @@ for (const folder of commandFolders) {
 client.on(Events.InteractionCreate, async interaction => {
 	console.log(`[INFO] Полученна комманда [${interaction.commandName}]`);
 	if (interaction.isChatInputCommand()) { //Обработка команд чата
-		// console.log(`[INFO] Полученная команда - слэшкоманда`);
 		const command = interaction.client.commands.get(interaction.commandName);
 
 		if (!command) {
@@ -56,31 +55,37 @@ client.on(Events.InteractionCreate, async interaction => {
 		try {
 			await command.execute(interaction);
 		} catch (error) {
-			console.error(error);
-			if (interaction.replied || interaction.deferred) {
-				await interaction.followUp({ content: '[WARN] Ошибка при выполнении команды', ephemeral: true });
-			} else {
-				await interaction.reply({ content: '[WARN] Ошибка при выполнении команды', ephemeral: true });
-			}
+			console.log(`[WARN] Команда не выполнена, произошла неизвестная ошибка.`);
+			await interaction.reply({ content: '[WARN] Ошибка при выполнении команды', ephemeral: true });
 		}
 	} else if (interaction.isButton) { //Обработка команд кнопок
-		// console.log(`[INFO] Полученная команда - нажатие кнопки`);
+		const buttonId = interaction.customId;
 
-		let roleId;
-		if (interaction.customId === 'male') {
-			roleId = '977255740358160445';
-		} else if (interaction.customId === 'fmale') {
-			roleId = '977255887041343511';
+		if (!buttonId) {
+			console.error(`[WARN] Не найдена кномка ${buttonId}`);
+			return;
 		}
 
-		if (roleId) {
-			const role = interaction.member.guild.roles.cache.get(roleId);
-			if (role) {
-				await interaction.member.roles.add(role);
+		try {
+			let roleId;
+			if (buttonId === 'male') {
+				roleId = '977255740358160445';
+			} else if (buttonId === 'fmale') {
+				roleId = '977255887041343511';
 			}
+
+			if (roleId) {
+				const role = interaction.member.guild.roles.cache.get(roleId);
+				if (role) {
+					await interaction.member.roles.add(role);
+				}
+			}
+		} catch (error) {
+			console.log(`[WARN] Команда не выполнена, произошла неизвестная ошибка.`);
+			await interaction.member.guild.systemChannel.send({ content: '[WARN] Ошибка при выполнении команды', ephemeral: true });
+
 		}
 	} else if (interaction.isStringSelectMenu()) { //Обработка команд меню выбора
-		// console.log(`[INFO] Полученная команда - выбор select меню`);
 	} else {
 		console.log('[WARN] Полученная команда не является типовым взаимодействием');
 	}
