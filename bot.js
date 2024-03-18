@@ -21,6 +21,8 @@ let token = config.token;
 
 client.commands = new Collection();
 
+let newMemberRow = [];
+
 // Загрузка файлов команд
 const foldersPath = path.join(__dirname, 'commands');
 const commandFolders = fs.readdirSync(foldersPath);
@@ -66,6 +68,12 @@ client.on(Events.InteractionCreate, async interaction => {
 			return;
 		}
 
+		if (!newMemberRow.includes(interaction.member)) {
+			await interaction.member.guild.systemChannel.send({ content: `[WARN] ${interaction.member} Вы не можете использоватеь это`, ephemeral: true })
+		} else {
+			newMemberRow.pop(interaction.member);
+		}
+
 		try {
 			let roleId;
 			if (buttonId === 'male') {
@@ -106,6 +114,10 @@ client.on(Events.GuildMemberAdd, async member => {
 				.setLabel('Миледи')
 				.setStyle(ButtonStyle.Primary),
 		);
+
+	if (member) {
+		newMemberRow.push(member);
+	}
 
 	await member.guild.systemChannel.send({
 		content: `Приветствуем в Großes Imperium, ${member.user}!\nОзнакомтесь с уставом Империи.\nПожалуйста, выберите как к вам обращаться:`,
