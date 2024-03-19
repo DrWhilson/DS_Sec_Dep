@@ -70,6 +70,7 @@ client.on(Events.InteractionCreate, async interaction => {
 
 		if (!newMemberRow.includes(interaction.member)) {
 			await interaction.member.guild.systemChannel.send({ content: `[WARN] ${interaction.member} Вы не можете использоватеь это`, ephemeral: true })
+			return;
 		} else {
 			newMemberRow.pop(interaction.member);
 		}
