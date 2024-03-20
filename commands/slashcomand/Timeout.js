@@ -26,7 +26,7 @@ module.exports = {
 
 		// Проверка аргументов
 		const target = interaction.options.getMentionable(OptionOneName);
-		const time = interaction.options.getInteger(OptionTwoName);
+		const time = interaction.options.getInteger(OptionTwoName) * 1000 * 60;
 
 		// Проверка ранга пользователя
 		if (getPriority(interaction.member) <= getPriority(target)) {
@@ -39,8 +39,15 @@ module.exports = {
 			return;
 		}
 
+		if (time > 1000 * 60 * 60 * 24) {
+			await interaction.reply({ content: `[WARN] ${time} мин. слишком долго. Ограничьтесь 24 часами.`, ephemeral: true });
+			return;
+		}
+
 		// Исполнение команды
-		await target.timeout(time * 1000 * 60);
-		await interaction.reply(`${interaction.member} отправляет ${target} подумать о своём поведении на ${time} минут.`);
+		var timeoutrole = interaction.member.guild.roles.cache.find(role => role.name === "Под стражей");
+
+		await target.timeout(time);
+		await interaction.reply(`${interaction.member} выдёт ${target} статус ${timeoutrole} на ${time / (1000 * 60)} минут.`);
 	},
 };
