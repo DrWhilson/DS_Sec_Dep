@@ -16,7 +16,7 @@
   },
   "homepage": "https://github.com/DrWhilson/DS_Sec_Dep#readme",
   "dependencies": {
-    "discord.js": "^14.14.1",
+    "discord.js": "^14.25.0",
     "nvm": "^0.0.4"
   },
   "description": ""
