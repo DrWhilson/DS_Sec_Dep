@@ -40,7 +40,7 @@ class ImpRole {
 
 let RoleList = [];
 RoleList.push(new ImpRole("Рядовой", "695300602111983676", 0));
-RoleList.push(new ImpRole("Доктор", "877471486607253564", 0));
+RoleList.push(new ImpRole("Военкор", "877471486607253564", 0));
 RoleList.push(new ImpRole("Генерал", "690975157103099954", 2));
 RoleList.push(new ImpRole("Капитан", "683658771146604554", 2));
 RoleList.push(new ImpRole("Офицер", "996799667083952188", 3));
