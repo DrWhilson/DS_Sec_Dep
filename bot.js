@@ -6,7 +6,7 @@ const { Client, Collection, Events, GatewayIntentBits } = require('discord.js');
 const { ButtonBuilder, ButtonStyle, ActionRowBuilder, SlashCommandBuilder } = require('discord.js');
 
 let config = require('./config.json');
-const internal = require('node:stream');
+const { logCommandExecution } = require('./logger');
 
 const client = new Client({
 	intents: [
@@ -51,14 +51,37 @@ client.on(Events.InteractionCreate, async interaction => {
 
 		if (!command) {
 			console.error(`[WARN] Не найдена комманда ${interaction.commandName}`);
+			logCommandExecution({
+				user: interaction.user.tag,
+				command: interaction.commandName,
+				parameters: '""',
+				result: 'нет'
+			});
 			return;
 		}
 
+		// Собираем параметры команды
+		const options = interaction.options.data
+			.map(opt => `${opt.name}: ${opt.value !== null ? String(opt.value) : 'null'}`)
+			.join(', ');
+
 		try {
 			await command.execute(interaction);
+			logCommandExecution({
+				user: interaction.user.tag,
+				command: interaction.commandName,
+				parameters: options || '""',
+				result: 'успешно'
+			});
 		} catch (error) {
 			console.log(`[WARN] Команда не выполнена, произошла неизвестная ошибка.`);
 			await interaction.reply({ content: '[WARN] Ошибка при выполнении команды', ephemeral: true });
+			logCommandExecution({
+				user: interaction.user.tag,
+				command: interaction.commandName,
+				parameters: options || '""',
+				result: 'нет'
+			});
 		}
 	} else if (interaction.isButton) { //Обработка команд кнопок
 		const buttonId = interaction.customId;
