@@ -1,4 +1,4 @@
-// Предворительные настройки
+// Предварительные настройки
 const Discord = require('discord.js');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -6,7 +6,7 @@ const { Client, Collection, Events, GatewayIntentBits } = require('discord.js');
 const { ButtonBuilder, ButtonStyle, ActionRowBuilder, SlashCommandBuilder } = require('discord.js');
 
 let config = require('./config.json');
-const { logCommandExecution } = require('./logger');
+const { logCommandExecution, logBotStartup, logBotShutdown } = require('./logger');
 
 const client = new Client({
 	intents: [
@@ -26,7 +26,9 @@ let newMemberRow = [];
 // Загрузка файлов команд
 const foldersPath = path.join(__dirname, 'commands');
 const commandFolders = fs.readdirSync(foldersPath);
-console.log(`[INFO] Загрузка файлов комманды`);
+
+// Запись в лог запуска бота
+logBotStartup();
 
 for (const folder of commandFolders) {
 	const commandsPath = path.join(foldersPath, folder);
@@ -38,19 +40,17 @@ for (const folder of commandFolders) {
 		if ('data' in command && 'execute' in command) {
 			client.commands.set(command.data.name, command);
 		} else {
-			console.log(`[WARN] Комманда в ${filePath} не имеет поля data или exexute`);
+			// Console logging removed - using logger instead
 		}
 	}
 }
 
 // Отклик на команды
 client.on(Events.InteractionCreate, async interaction => {
-	console.log(`[INFO] Полученна комманда [${interaction.commandName}]`);
 	if (interaction.isChatInputCommand()) { //Обработка команд чата
 		const command = interaction.client.commands.get(interaction.commandName);
 
 		if (!command) {
-			console.error(`[WARN] Не найдена комманда ${interaction.commandName}`);
 			logCommandExecution({
 				user: interaction.user.tag,
 				command: interaction.commandName,
@@ -74,25 +74,23 @@ client.on(Events.InteractionCreate, async interaction => {
 				result: 'успешно'
 			});
 		} catch (error) {
-			console.log(`[WARN] Команда не выполнена, произошла неизвестная ошибка.`);
-			await interaction.reply({ content: '[WARN] Ошибка при выполнении команды', ephemeral: true });
 			logCommandExecution({
 				user: interaction.user.tag,
 				command: interaction.commandName,
 				parameters: options || '""',
 				result: 'нет'
 			});
+			await interaction.reply({ content: '[WARN] Ошибка при выполнении команды', ephemeral: true });
 		}
 	} else if (interaction.isButton) { //Обработка команд кнопок
 		const buttonId = interaction.customId;
 
 		if (!buttonId) {
-			console.error(`[WARN] Не найдена кномка ${buttonId}`);
 			return;
 		}
 
 		if (!newMemberRow.includes(interaction.member)) {
-			await interaction.member.guild.systemChannel.send({ content: `[WARN] ${interaction.member} Вы не можете использоватеь это`, ephemeral: true })
+			await interaction.member.guild.systemChannel.send({ content: '[WARN] ' + interaction.member + ' Вы не можете использовать это', ephemeral: true })
 			return;
 		} else {
 			newMemberRow.pop(interaction.member);
@@ -113,20 +111,16 @@ client.on(Events.InteractionCreate, async interaction => {
 				}
 			}
 		} catch (error) {
-			console.log(`[WARN] Команда не выполнена, произошла неизвестная ошибка.`);
 			await interaction.member.guild.systemChannel.send({ content: '[WARN] Ошибка при выполнении команды', ephemeral: true });
 
 		}
 	} else if (interaction.isStringSelectMenu()) { //Обработка команд меню выбора
 	} else {
-		console.log('[WARN] Полученная команда не является типовым взаимодействием');
 	}
 });
 
 // Присоеденение нового участника
 client.on(Events.GuildMemberAdd, async member => {
-	console.log(`[INFO] У нас новый Имперец - ${member.user.globalName}!`);
-
 	const row = new ActionRowBuilder()
 		.addComponents(
 			new ButtonBuilder()
@@ -144,15 +138,18 @@ client.on(Events.GuildMemberAdd, async member => {
 	}
 
 	await member.guild.systemChannel.send({
-		content: `Приветствуем в Großes Imperium, ${member.user}!\nОзнакомтесь с уставом Империи.\nПожалуйста, выберите как к вам обращаться:`,
+		content: 'Приветствуем в Großes Imperium, ' + member.user + '!\nОзнакомтесь с уставом Империи.\nПожалуйста, выберите как к вам обращаться:',
 		components: [row]
 	});
 
 	var role = member.guild.roles.cache.find(role => role.name === "Рядовой Империи");
 	await member.roles.add(role);
-	await member.setNickname(`Рядовой ${member.user.globalName}`);
+	await member.setNickname('Рядовой ' + member.user.globalName);
 });
 
 // Запуск бота
 client.login(token); // Авторизация бота
-client.once(Events.ClientReady, c => { console.log("[INFO] " + client.user.username + " запустился"); });
+client.once(Events.ClientReady, c => {
+	// Console logging removed - using logger instead
+});
+logBotShutdown();

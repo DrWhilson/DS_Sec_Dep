@@ -36,4 +36,30 @@ function logCommandExecution({ user, command, parameters, result }) {
   }
 }
 
-module.exports = { logCommandExecution };
+/**
+ * Logs bot startup to the log file.
+ */
+function logBotStartup() {
+  const date = new Date().toISOString();
+  const line = `[INF] ${date} - SYSTEM - Bot started\n`;
+  try {
+    fs.appendFileSync(LOG_FILE, line);
+  } catch (e) {
+    console.error('[ERROR] Could not write bot startup to log file:', e.message);
+  }
+}
+
+/**
+ * Logs bot shutdown to the log file.
+ */
+function logBotShutdown() {
+  const date = new Date().toISOString();
+  const line = `[INF] ${date} - SYSTEM - Bot stopped\n`;
+  try {
+    fs.appendFileSync(LOG_FILE, line);
+  } catch (e) {
+    console.error('[ERROR] Could not write bot shutdown to log file:', e.message);
+  }
+}
+
+module.exports = { logCommandExecution, logBotStartup, logBotShutdown };
